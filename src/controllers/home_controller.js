@@ -1,5 +1,5 @@
 const connection = require("../config/database")
-const {getAllUser} = require("../services/CRUDservice")
+const {getAllUser,getUserById, updateUserByID, deleteUserByID} = require("../services/CRUDservice")
 
 const getHomePage = async (req, res) => {
     const results = await getAllUser()
@@ -28,8 +28,39 @@ const getCreate = (req, res) => {
     res.render("create.ejs")
 }
 
-const getUpdatePage = (req, res) => {
-    res.render("edit.ejs")
+const getUpdatePage = async (req, res) => {
+    const userId = req.params.id
+    
+    let user = await getUserById(userId)
+    console.log(user)
+    res.render("edit.ejs",{user: user})
+}
+
+const postUpdateUser = async (req, res) => {
+
+    let userId = req.params.id
+    let email = req.body.email
+    let name = req.body.name
+    let city = req.body.city
+
+    await updateUserByID(email, name, city, userId)
+
+    res.redirect("/")
+}
+
+const postConfirmDeleteUser = async (req, res) => {
+    const userId = req.params.id
+    let user = await getUserById(userId)
+
+    res.render("delete.ejs", { user: user })
+}
+
+const postHandleRemoveUser = async (req, res) => {
+    userId = req.params.id
+    console.log(userId)
+
+    await deleteUserByID(userId)
+    res.redirect("/")
 }
 
 module.exports = {
@@ -38,5 +69,8 @@ module.exports = {
     getRender,
     postCreateUser,
     getCreate,
-    getUpdatePage
+    getUpdatePage,
+    postUpdateUser,
+    postConfirmDeleteUser,
+    postHandleRemoveUser
 }

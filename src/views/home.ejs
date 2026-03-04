@@ -27,7 +27,9 @@
                 <td><%= listUsers[i].city %></td>
                 <td>
                     <a href="/update/<%= listUsers[i].id %>">Edit</a>
-                    <button>Delete</button>
+                    <form action="/confirm-delete-user/<%= listUsers[i].id %>", method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
         <% } %>

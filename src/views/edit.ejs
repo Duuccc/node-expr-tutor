@@ -10,12 +10,12 @@
         <a class="active" href="/">Home</a>
         <a href="/create">Create</a>
     </div>
-    
+
     <div class="form-container">
         
-        <h2>Add New User</h2>
+        <h2>Edit User</h2>
 
-        <form action="/create-user" method="POST">
+        <form action="/update-user/<%= user.id%>" method="POST">
 
             <div class="form-group">
                 <label>Email</label>
@@ -23,7 +23,8 @@
                     type="email" 
                     name="email" 
                     placeholder="Enter email"
-                    required
+                    value=<%= user.email%>
+                    
                 >
             </div>
 
@@ -33,7 +34,8 @@
                     type="text" 
                     name="name" 
                     placeholder="Enter name"
-                    required
+                    value=<%= user.name %>
+                    
                 >
             </div>
 
@@ -43,7 +45,8 @@
                     type="text" 
                     name="city" 
                     placeholder="Enter city"
-                    required
+                    value=<%= user.city %>
+                    
                 >
             </div>
 

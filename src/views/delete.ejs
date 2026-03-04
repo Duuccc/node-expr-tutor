@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit user</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="topnav">
+        <a class="active" href="/">Home</a>
+        <a href="/create">Create</a>
+    </div>
+
+    <div class="form-container">
+        
+        <h2>Edit User</h2>
+
+        <form action="/delete-user/<%= user.id %>" method="POST">
+
+            <div class="form-group">
+                <label>Are you sure to delete this Email</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="Enter email"
+                    value=<%= user.email%>
+                    
+                >
+            </div>
+
+            <button type="submit">Confirm</button>
+
+        </form>
+    </div>
+</body>
+</html>
